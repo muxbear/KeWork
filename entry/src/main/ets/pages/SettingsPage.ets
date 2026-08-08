@@ -13,6 +13,8 @@ export struct SettingsPage {
   aboutToAppear(): void {
     sessionStore.refreshPoints().then(() => {
       this.pointsLoaded = true
+    }).catch(() => {
+      this.pointsLoaded = true
     })
   }
 
@@ -100,7 +102,7 @@ export struct SettingsPage {
             Column() {
               Row({ space: 12 }) {
                 Stack() {
-                  Text('首').fontSize(20).fontWeight(FontWeight.Bold).fontColor($r('app.color.accent'))
+                  Text(sessionStore.profile?.nickname.slice(0, 1) ?? '').fontSize(20).fontWeight(FontWeight.Bold).fontColor($r('app.color.accent'))
                 }
                 .width(48)
                 .height(48)
@@ -173,31 +175,33 @@ export struct SettingsPage {
                 .width('100%')
 
               // 进度条
-              Progress({
-                value: progressPercent(
-                  (sessionStore.points?.nextMilestone ?? 3800) - (sessionStore.points?.balance ?? 0),
-                  sessionStore.points?.nextMilestone ?? 3800,
-                ),
-                total: 100,
-                type: ProgressType.Linear,
-              })
-                .width('100%')
-                .height(6)
-                .color($r('app.color.accent'))
-                .backgroundColor($r('app.color.card_sub'))
-                .margin({ bottom: 8 })
+              if (this.pointsLoaded) {
+                Progress({
+                  value: progressPercent(
+                    (sessionStore.points?.nextMilestone ?? 3800) - (sessionStore.points?.balance ?? 0),
+                    sessionStore.points?.nextMilestone ?? 3800,
+                  ),
+                  total: 100,
+                  type: ProgressType.Linear,
+                })
+                  .width('100%')
+                  .height(6)
+                  .color($r('app.color.accent'))
+                  .backgroundColor($r('app.color.card_sub'))
+                  .margin({ bottom: 8 })
 
-              Row() {
-                Text(`${formatNumber((sessionStore.points?.nextMilestone ?? 3800) - (sessionStore.points?.balance ?? 0))} / ${formatNumber(sessionStore.points?.nextMilestone ?? 3800)}`)
-                  .fontSize(12)
-                  .fontColor($r('app.color.text_tertiary'))
-                Text(`${formatNumber(sessionStore.points?.balance ?? 0)} 剩余`)
-                  .fontSize(12)
-                  .fontColor($r('app.color.text_tertiary'))
+                Row() {
+                  Text(`${formatNumber((sessionStore.points?.nextMilestone ?? 3800) - (sessionStore.points?.balance ?? 0))} / ${formatNumber(sessionStore.points?.nextMilestone ?? 3800)}`)
+                    .fontSize(12)
+                    .fontColor($r('app.color.text_tertiary'))
+                  Text(`${formatNumber(sessionStore.points?.balance ?? 0)} 剩余`)
+                    .fontSize(12)
+                    .fontColor($r('app.color.text_tertiary'))
+                }
+                .width('100%')
+                .justifyContent(FlexAlign.SpaceBetween)
+                .margin({ bottom: 16 })
               }
-              .width('100%')
-              .justifyContent(FlexAlign.SpaceBetween)
-              .margin({ bottom: 16 })
 
               Row({ space: 24 }) {
                 Column({ space: 4 }) {

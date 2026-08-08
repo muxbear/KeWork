@@ -42,7 +42,7 @@ export struct AccountSettingsPage {
 
         // 头像
         Stack() {
-          Text('首').fontSize(48).fontWeight(FontWeight.Bold).fontColor($r('app.color.accent'))
+          Text(sessionStore.profile?.nickname.slice(0, 1) ?? '').fontSize(48).fontWeight(FontWeight.Bold).fontColor($r('app.color.accent'))
         }
         .width(120)
         .height(120)
