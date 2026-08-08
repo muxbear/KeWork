@@ -1,4 +1,4 @@
-/** 白色毛玻璃遮罩 + 转圈 + "正在验证…" */
+/** 白色半透明遮罩 + 转圈 + "正在验证…" */
 @Component
 export struct LoadingOverlay {
   @Prop visible: boolean = false

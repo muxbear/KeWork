@@ -1,4 +1,4 @@
-/** 协议弹窗:同意并登录 / 不同意 */
+/** 协议弹窗:同意并登录 / 不同意(遮罩与卡片为兄弟节点,避免点击冒泡) */
 @Component
 export struct AgreementModal {
   @Prop visible: boolean = false
@@ -8,6 +8,12 @@ export struct AgreementModal {
   build() {
     if (this.visible) {
       Stack() {
+        Column()
+          .width('100%')
+          .height('100%')
+          .backgroundColor('rgba(0,0,0,0.4)')
+          .onClick(() => this.onDisagree())
+
         Column({ space: 20 }) {
           Text('同意协议与隐私保护')
             .fontSize(20)
@@ -39,16 +45,15 @@ export struct AgreementModal {
           }
           .width('100%')
         }
+        .width('80%')
         .padding({ left: 24, right: 24, top: 32, bottom: 24 })
         .borderRadius(24)
         .backgroundColor($r('app.color.card'))
       }
       .width('100%')
       .height('100%')
-      .backgroundColor('rgba(0,0,0,0.4)')
       .justifyContent(FlexAlign.Center)
       .padding({ left: 16, right: 16 })
-      .onClick(() => this.onDisagree())
     }
   }
 }
