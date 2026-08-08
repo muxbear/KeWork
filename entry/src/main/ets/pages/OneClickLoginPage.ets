@@ -71,7 +71,7 @@ export struct OneClickLoginPage {
 
           Column({ space: 24 }) {
             RobotMascot({ large: false })
-            Text('WorkBuddy,我帮你')
+            Text('KE-WORK,我帮你')
               .fontSize(28)
               .fontWeight(FontWeight.Bold)
               .fontColor($r('app.color.text_primary'))

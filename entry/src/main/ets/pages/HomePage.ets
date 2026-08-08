@@ -1,7 +1,10 @@
+import { photoAccessHelper } from '@kit.MediaLibraryKit'
+import { picker } from '@kit.CoreFileKit'
 import { RobotMascot } from '../components/RobotMascot'
 import { SegmentedControl } from '../components/SegmentedControl'
 import { Sidebar } from '../components/Sidebar'
 import { TaskSheet } from '../components/TaskSheet'
+import { MediaSheet } from '../components/MediaSheet'
 import { chatStore } from '../store/ChatStore'
 import { sessionStore } from '../store/SessionStore'
 import { ServiceFactory } from '../services/ServiceFactory'
@@ -28,6 +31,7 @@ export struct HomePage {
   @State sidebarOpen: boolean = false
   @State sideTab: number = 0
   @State sheetVisible: boolean = false
+  @State mediaSheetVisible: boolean = false
   @State workspaces: Workspace[] = []
   tasks: string[] = []
 
@@ -81,6 +85,53 @@ export struct HomePage {
         this.sheetVisible = false
       },
     })
+  }
+
+  @Builder
+  mediaSheetBuilder() {
+    MediaSheet({
+      onSelectPhoto: () => {
+        this.selectPhoto()
+      },
+      onSelectFile: () => {
+        this.selectFile()
+      },
+    })
+  }
+
+  /** 照片选择(系统 PhotoViewPicker) */
+  async selectPhoto(): Promise<void> {
+    try {
+      const photoPicker = new photoAccessHelper.PhotoViewPicker()
+      const result = await photoPicker.select({
+        MIMEType: photoAccessHelper.PhotoViewMIMETypes.IMAGE_TYPE,
+        maxSelectNumber: 1,
+      })
+      this.mediaSheetVisible = false
+      if (result.photoUris.length > 0) {
+        this.getUIContext().getPromptAction().showToast({ message: '已选择照片' })
+      }
+    } catch (e) {
+      console.error(`selectPhoto failed. Cause: ${JSON.stringify(e)}`)
+    }
+  }
+
+  /** 文件选择(系统 DocumentViewPicker) */
+  async selectFile(): Promise<void> {
+    try {
+      const ctx = this.getUIContext().getHostContext()
+      if (!ctx) {
+        return
+      }
+      const docPicker = new picker.DocumentViewPicker(ctx)
+      const result = await docPicker.select({ maxSelectNumber: 1 })
+      this.mediaSheetVisible = false
+      if (result.length > 0) {
+        this.getUIContext().getPromptAction().showToast({ message: '已选择文件' })
+      }
+    } catch (e) {
+      console.error(`selectFile failed. Cause: ${JSON.stringify(e)}`)
+    }
   }
 
   build() {
@@ -149,7 +200,18 @@ export struct HomePage {
 
             // 输入栏
             Row({ space: 12 }) {
-              Text('·').fontSize(20).fontColor($r('app.color.text_tertiary'))
+              // 语音输入图标(设计稿:四个波纹圆点)
+              Row() {
+                Circle().width(3.6).height(3.6).fill($r('app.color.text_tertiary'))
+                Circle().width(5).height(5).fill($r('app.color.text_tertiary')).opacity(0.6)
+                Circle().width(5).height(5).fill($r('app.color.text_tertiary')).opacity(0.6)
+                Circle().width(3.6).height(3.6).fill($r('app.color.text_tertiary'))
+              }
+              .width(22)
+              .height(22)
+              .justifyContent(FlexAlign.SpaceBetween)
+              .alignItems(VerticalAlign.Center)
+
               TextInput({ placeholder: '发消息或按住说话', text: this.input })
                 .fontSize(15)
                 .backgroundColor(Color.Transparent)
@@ -176,7 +238,9 @@ export struct HomePage {
                   .fontSize(14)
                   .backgroundColor(Color.Transparent)
                   .fontColor($r('app.color.text_secondary'))
-                  .onClick(() => {})
+                  .onClick(() => {
+                    this.mediaSheetVisible = true
+                  })
               }
             }
             .width('100%')
@@ -221,6 +285,12 @@ export struct HomePage {
       }
       .width('100%')
       .height('100%')
+      .bindSheet(this.mediaSheetVisible, this.mediaSheetBuilder, {
+        height: 240,
+        dragBar: true,
+        showClose: false,
+        backgroundColor: $r('app.color.card'),
+      })
     }
     .backgroundColor($r('app.color.bg'))
     .hideTitleBar(true)

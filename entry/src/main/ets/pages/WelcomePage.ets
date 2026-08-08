@@ -62,7 +62,7 @@ export struct WelcomePage {
       // 中心内容
       Column({ space: Spacing.XL }) {
         RobotMascot({ large: false })
-        Text('WorkBuddy')
+        Text('KE-WORK')
           .fontSize(36)
           .fontWeight(FontWeight.Bold)
           .fontColor($r('app.color.text_primary'))
