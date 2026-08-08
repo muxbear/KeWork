@@ -50,6 +50,7 @@ export struct Sidebar {
         .onClick(() => {
           this.open = false
         })
+        .animation({ duration: 320, curve: Curve.EaseOut })
 
       // 抽屉
       Column() {

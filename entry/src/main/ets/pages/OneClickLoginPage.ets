@@ -80,6 +80,7 @@ export struct OneClickLoginPage {
               .backgroundColor($r('app.color.primary'))
               .fontColor($r('app.color.card'))
               .borderRadius(16)
+              .id('oneclick_button')
               .onClick(() => this.handleLogin())
               .margin({ top: 8 })
 

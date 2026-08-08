@@ -109,6 +109,7 @@ export struct WelcomePage {
         Text('跳过')
           .fontSize(14)
           .fontColor($r('app.color.text_tertiary'))
+          .id('welcome_skip')
           .onClick(() => this.finish())
       }
       .width('100%')

@@ -112,6 +112,7 @@ export struct HomePage {
               .fontSize(28)
               .fontWeight(FontWeight.Bold)
               .fontColor($r('app.color.text_primary'))
+              .id('home_title')
             SegmentedControl({
               options: ['云端工作', '连接电脑'],
               index: this.sideTab,
@@ -198,6 +199,7 @@ export struct HomePage {
         .width('100%')
         .height('100%')
         .translate({ x: this.sidebarOpen ? '76%' : 0 })
+        .borderRadius(this.sidebarOpen ? { topLeft: 16, bottomLeft: 16 } : 0)
         .animation({ duration: 320, curve: Curve.EaseOut })
 
         // 侧边栏

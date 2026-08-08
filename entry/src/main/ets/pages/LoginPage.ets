@@ -85,6 +85,7 @@ export struct LoginPage {
             .backgroundColor($r('app.color.primary'))
             .fontColor($r('app.color.card'))
             .borderRadius(16)
+            .id('login_phone')
             .onClick(() => this.handleLogin())
             .margin({ bottom: 24 })
 
@@ -98,6 +99,7 @@ export struct LoginPage {
               }
             }
             .type(ButtonType.Circle)
+            .id('login_agree_check')
             .width(20)
             .height(20)
             .backgroundColor(this.agreed ? $r('app.color.primary') : Color.Transparent)
