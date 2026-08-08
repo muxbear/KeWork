@@ -1,0 +1,189 @@
+import { NavPathStack } from '@kit.ArkUI'
+import { sessionStore } from '../store/SessionStore'
+import { formatNumber } from '../common/utils/Formatter'
+
+interface MenuItem {
+  label: string
+  icon: string
+}
+
+const MENU_ITEMS: MenuItem[] = [
+  { label: '自动化', icon: '⏱' },
+  { label: '项目', icon: '◉' },
+  { label: '专家', icon: '◆' },
+]
+
+/** 侧边栏抽屉:用户信息/双 Tab/菜单/任务/积分 */
+@Component
+export struct Sidebar {
+  pathStack: NavPathStack = new NavPathStack()
+  @Link open: boolean
+  @Link sideTab: number
+  onOpenSettings: () => void = () => {}
+  onOpenSystemSettings: () => void = () => {}
+  tasks: string[] = []
+
+  @Builder
+  MenuItemRow(item: MenuItem) {
+    Row({ space: 12 }) {
+      Text(item.icon).fontSize(18).fontColor($r('app.color.text_primary'))
+      Text(item.label)
+        .fontSize(16)
+        .fontColor($r('app.color.text_primary'))
+        .layoutWeight(1)
+      Text('›').fontSize(16).fontColor($r('app.color.text_tertiary'))
+    }
+    .width('100%')
+    .padding({ left: 12, right: 12, top: 14, bottom: 14 })
+    .borderRadius(12)
+  }
+
+  build() {
+    Stack() {
+      // 遮罩
+      Column()
+        .width('100%')
+        .height('100%')
+        .backgroundColor('rgba(0,0,0,0.25)')
+        .opacity(this.open ? 1 : 0)
+        .hitTestBehavior(this.open ? HitTestMode.Block : HitTestMode.None)
+        .onClick(() => {
+          this.open = false
+        })
+
+      // 抽屉
+      Column() {
+        // 头部:头像 + 设置入口
+        Row({ space: 12 }) {
+          Stack() {
+            Text('首')
+              .fontSize(18)
+              .fontWeight(FontWeight.Bold)
+              .fontColor(Color.White)
+          }
+          .width(48)
+          .height(48)
+          .borderRadius(24)
+          .backgroundColor('#34d399')
+          .clip(true)
+          .onClick(() => this.onOpenSettings())
+
+          Column({ space: 2 }) {
+            Text(sessionStore.profile?.nickname ?? '未登录')
+              .fontSize(16)
+              .fontWeight(FontWeight.Semibold)
+              .fontColor($r('app.color.text_primary'))
+            Text(sessionStore.profile?.level ?? '')
+              .fontSize(12)
+              .fontColor($r('app.color.text_tertiary'))
+          }
+          .alignItems(HorizontalAlign.Start)
+          .layoutWeight(1)
+
+          Button('⚙')
+            .type(ButtonType.Circle)
+            .width(36)
+            .height(36)
+            .fontSize(16)
+            .backgroundColor($r('app.color.card_sub'))
+            .onClick(() => this.onOpenSystemSettings())
+        }
+        .width('100%')
+        .padding({ left: 20, right: 20, top: 24, bottom: 16 })
+
+        // 双 Tab(云端工作/连接电脑)
+        Row({ space: 4 }) {
+          ForEach(['云端工作', '连接电脑'], (label: string, i: number) => {
+            Text(label)
+              .fontSize(14)
+              .fontWeight(this.sideTab === i ? FontWeight.Medium : FontWeight.Normal)
+              .fontColor(this.sideTab === i ? $r('app.color.text_primary') : $r('app.color.text_tertiary'))
+              .textAlign(TextAlign.Center)
+              .height(40)
+              .layoutWeight(1)
+              .backgroundColor(this.sideTab === i ? $r('app.color.card') : Color.Transparent)
+              .borderRadius(12)
+              .shadow(this.sideTab === i ? { radius: 4, color: 'rgba(0,0,0,0.1)', offsetY: 1 } : { radius: 0 })
+              .onClick(() => {
+                this.sideTab = i
+              })
+          }, (label: string) => label)
+        }
+        .padding(4)
+        .borderRadius(16)
+        .backgroundColor($r('app.color.card_sub'))
+        .margin({ left: 16, right: 16, bottom: 16 })
+
+        // 菜单
+        Column({ space: 4 }) {
+          ForEach(MENU_ITEMS, (item: MenuItem) => {
+            this.MenuItemRow(item)
+          }, (item: MenuItem) => item.label)
+        }
+        .padding({ left: 8, right: 8 })
+        .margin({ bottom: 8 })
+
+        Divider().color($r('app.color.divider')).margin({ left: 16, right: 16, bottom: 16 })
+
+        // 任务区
+        Column() {
+          Row() {
+            Text('任务')
+              .fontSize(14)
+              .fontColor($r('app.color.text_tertiary'))
+              .layoutWeight(1)
+            Text('编辑')
+              .fontSize(14)
+              .fontColor($r('app.color.accent'))
+          }
+          .width('100%')
+          .margin({ bottom: 12 })
+
+          Row({ space: 8 }) {
+            Text('＋').fontSize(18).fontWeight(FontWeight.Bold)
+            Text('新建任务').fontSize(16).fontWeight(FontWeight.Bold)
+          }
+          .fontColor($r('app.color.text_primary'))
+          .margin({ bottom: 16 })
+          .onClick(() => {})
+
+          if (this.tasks.length === 0) {
+            Text('暂无云端任务')
+              .fontSize(14)
+              .fontColor($r('app.color.text_tertiary'))
+              .layoutWeight(1)
+          } else {
+            ForEach(this.tasks, (t: string) => {
+              Text(t).fontSize(14).fontColor($r('app.color.text_primary'))
+            }, (t: string) => t)
+          }
+        }
+        .padding({ left: 20, right: 20 })
+        .layoutWeight(1)
+
+        // 积分
+        Row({ space: 12 }) {
+          Text('◈').fontSize(20).fontColor($r('app.color.text_primary'))
+          Text('积分余额')
+            .fontSize(16)
+            .fontColor($r('app.color.text_primary'))
+            .layoutWeight(1)
+          Text(formatNumber(sessionStore.points?.balance ?? 0))
+            .fontSize(16)
+            .fontColor($r('app.color.text_primary'))
+          Text('›').fontSize(16).fontColor($r('app.color.text_tertiary'))
+        }
+        .width('100%')
+        .padding({ left: 20, right: 20, top: 16, bottom: 16 })
+        .border({ width: { top: 1 }, color: $r('app.color.divider') })
+      }
+      .width('76%')
+      .height('100%')
+      .backgroundColor($r('app.color.card'))
+      .translate({ x: this.open ? 0 : '-100%' })
+      .animation({ duration: 320, curve: Curve.EaseOut })
+    }
+    .width('100%')
+    .height('100%')
+  }
+}
