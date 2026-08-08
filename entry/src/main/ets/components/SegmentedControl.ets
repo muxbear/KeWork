@@ -13,7 +13,7 @@ export struct SegmentedControl {
       .fontColor(i === this.index ? $r('app.color.text_primary') : $r('app.color.text_tertiary'))
       .textAlign(TextAlign.Center)
       .height(44)
-      .width('100%')
+      .layoutWeight(1)
       .backgroundColor(i === this.index ? $r('app.color.card') : Color.Transparent)
       .borderRadius(12)
       .shadow(i === this.index ? { radius: 4, color: 'rgba(0,0,0,0.1)', offsetY: 1 } : { radius: 0 })

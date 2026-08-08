@@ -47,6 +47,8 @@ struct Index {
       }
       .mode(NavigationMode.Stack)
       .hideTitleBar(true)
+      .width('100%')
+      .height('100%')
       .navDestination(this.pageMap)
 
       if (this.showWelcome) {
