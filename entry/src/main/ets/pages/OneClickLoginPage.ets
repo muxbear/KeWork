@@ -10,6 +10,11 @@ export struct OneClickLoginPage {
   pathStack: NavPathStack = new NavPathStack()
   @State agreed: boolean = false
   @State logging: boolean = false
+  private disappeared: boolean = false
+
+  aboutToDisappear(): void {
+    this.disappeared = true
+  }
 
   async handleLogin(): Promise<void> {
     if (!this.agreed) {
@@ -22,6 +27,9 @@ export struct OneClickLoginPage {
     this.logging = true
     // 契约预留:providerToken 由移动认证 SDK(一键登录)换取后传入
     const r = await ServiceFactory.getAuth().oneClickLogin('mock-provider-token')
+    if (this.disappeared) {
+      return
+    }
     this.logging = false
     if (r.ok) {
       sessionStore.login(r.value)
@@ -90,7 +98,7 @@ export struct OneClickLoginPage {
           Row({ space: 8 }) {
             Button() {
               if (this.agreed) {
-                Text('✓').fontSize(10).fontColor(Color.White)
+                Text('✓').fontSize(10).fontColor($r('app.color.card'))
               }
             }
             .type(ButtonType.Circle)

@@ -16,6 +16,7 @@ export struct LoginPage {
   @State subtitleIndex: number = 0
   @State subtitleVisible: boolean = true
   private timer: number = -1
+  private agreeTimer: number = -1
 
   aboutToAppear(): void {
     this.timer = setInterval(() => {
@@ -30,6 +31,9 @@ export struct LoginPage {
   aboutToDisappear(): void {
     if (this.timer >= 0) {
       clearInterval(this.timer)
+    }
+    if (this.agreeTimer >= 0) {
+      clearTimeout(this.agreeTimer)
     }
   }
 
@@ -46,7 +50,7 @@ export struct LoginPage {
     this.showAgreement = false
     this.agreed = true
     this.loading = true
-    setTimeout(() => {
+    this.agreeTimer = setTimeout(() => {
       this.loading = false
       this.pathStack.pushPathByName('oneClickLogin', null)
     }, 1600)
@@ -90,7 +94,7 @@ export struct LoginPage {
           Row({ space: 8 }) {
             Button() {
               if (this.agreed) {
-                Text('✓').fontSize(10).fontColor(Color.White)
+                Text('✓').fontSize(10).fontColor($r('app.color.card'))
               }
             }
             .type(ButtonType.Circle)
