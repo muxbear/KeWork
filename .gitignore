@@ -1,7 +1,8 @@
 /node_modules
 /oh_modules
-/docs
+/docs/
 /local.properties
+/.claude/
 /.idea
 **/build
 /.hvigor
