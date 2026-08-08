@@ -22,6 +22,25 @@ export default function mockServiceTest() {
         expect(r.code).assertEqual(1001)
       }
     })
+    it('login_correctCodeSucceeds', 0, async () => {
+      const r = await ServiceFactory.getAuth().login('15011115831', '123456')
+      expect(r.ok).assertTrue()
+      if (r.ok) {
+        expect(r.value.profile.phone).assertEqual('150****5831')
+        expect(r.value.profile.nickname).assertEqual('苜蓿')
+        expect(r.value.token.length).assertGreaterThan(0)
+      }
+    })
+    it('listWorkspaces_matchesDesign', 0, async () => {
+      const r = await ServiceFactory.getTask().listWorkspaces()
+      expect(r.ok).assertTrue()
+      if (r.ok) {
+        expect(r.value.length).assertEqual(3)
+        expect(r.value[0].name).assertEqual('任务')
+        expect(r.value[0].device).assertEqual('DESKTOP-S3R6IMC')
+        expect(r.value[2].name).assertEqual('我的工作空间')
+      }
+    })
     it('getPoints_matchesDesign', 0, async () => {
       const r = await ServiceFactory.getUser().getPoints()
       expect(r.ok).assertTrue()
