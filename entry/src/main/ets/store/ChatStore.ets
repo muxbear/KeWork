@@ -47,17 +47,37 @@ export class ChatStore {
     })
 
     if (r.ok) {
-      this.messages = this.messages.map(m =>
-        m.id === assistantMsg.id
-          ? { ...m, status: 'done' as const, blocks: r.value.reply as ContentBlock[] }
-          : m
-      )
+      const replyBlocks: ContentBlock[] = r.value.reply
+      this.messages = this.messages.map((m: ChatMessage): ChatMessage => {
+        if (m.id !== assistantMsg.id) {
+          return m
+        }
+        const updated: ChatMessage = {
+          id: m.id,
+          role: m.role,
+          content: m.content,
+          status: 'done',
+          createdAt: m.createdAt,
+          blocks: replyBlocks,
+        }
+        return updated
+      })
     } else {
-      this.messages = this.messages.map(m =>
-        m.id === assistantMsg.id
-          ? { ...m, status: 'done' as const, blocks: [{ type: 'text' as const, content: r.message }] }
-          : m
-      )
+      const errMsg = r.message
+      this.messages = this.messages.map((m: ChatMessage): ChatMessage => {
+        if (m.id !== assistantMsg.id) {
+          return m
+        }
+        const updated: ChatMessage = {
+          id: m.id,
+          role: m.role,
+          content: m.content,
+          status: 'done',
+          createdAt: m.createdAt,
+          blocks: [{ type: 'text', content: errMsg }],
+        }
+        return updated
+      })
     }
     this.sending = false
   }

@@ -44,6 +44,7 @@ export class MockChatService implements ChatService {
   async send(req: ChatRequest): Promise<Result<ChatReply>> {
     await delay(1800)   // 与设计稿 thinking 1.8s 一致
     const reply = req.mode === 'desktop' ? DESKTOP_REPLY : CLOUD_REPLY
-    return { ok: true, value: { reply } }
+    const value: ChatReply = { reply: reply }
+    return { ok: true, value: value } as Result<ChatReply>
   }
 }

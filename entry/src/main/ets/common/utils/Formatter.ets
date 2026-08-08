@@ -1,6 +1,9 @@
 /** 数字千分位格式化,保留 2 位小数:3262.62 -> "3,262.62" */
 export function formatNumber(n: number): string {
-  const [intPart, fracPart] = n.toFixed(2).split('.')
+  const fixed = n.toFixed(2)
+  const parts = fixed.split('.')
+  const intPart = parts[0]
+  const fracPart = parts[1]
   const grouped = intPart.replace(/\B(?=(\d{3})+(?!\d))/g, ',')
   return `${grouped}.${fracPart}`
 }

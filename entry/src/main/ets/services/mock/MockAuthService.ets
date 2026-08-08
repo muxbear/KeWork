@@ -14,25 +14,31 @@ export class MockAuthService implements AuthService {
   async login(phone: string, code: string): Promise<Result<LoginResult>> {
     await delay(900)
     if (code !== '123456') {
-      return { ok: false, code: 1001, message: '验证码错误' }
+      return { ok: false, code: 1001, message: '验证码错误' } as Result<LoginResult>
     }
-    return {
-      ok: true,
-      value: { token: 'mock-token-' + Date.now(), profile: { ...MOCK_PROFILE, phone: maskMock(phone) } },
+    const profile: UserProfile = {
+      nickname: MOCK_PROFILE.nickname,
+      phone: maskMock(phone),
+      level: MOCK_PROFILE.level,
+      avatarColor: MOCK_PROFILE.avatarColor,
     }
+    const value: LoginResult = { token: 'mock-token-' + Date.now(), profile: profile }
+    return { ok: true, value: value } as Result<LoginResult>
   }
 
   async oneClickLogin(providerToken: string): Promise<Result<LoginResult>> {
     await delay(1400)   // 与设计稿 1.4s 登录中状态一致
     if (!providerToken) {
-      return { ok: false, code: 1002, message: '一键登录失败' }
+      return { ok: false, code: 1002, message: '一键登录失败' } as Result<LoginResult>
     }
-    return { ok: true, value: { token: 'mock-token-' + Date.now(), profile: MOCK_PROFILE } }
+    const value: LoginResult = { token: 'mock-token-' + Date.now(), profile: MOCK_PROFILE }
+    return { ok: true, value: value } as Result<LoginResult>
   }
 
   async logout(): Promise<Result<void>> {
     await delay(300)
-    return { ok: true, value: undefined as void }
+    const ok: Result<void> = { ok: true, value: undefined as void }
+    return ok
   }
 }
 

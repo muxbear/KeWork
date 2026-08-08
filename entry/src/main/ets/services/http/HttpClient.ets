@@ -46,15 +46,15 @@ export class HttpClient {
       })
       const apiResp = JSON.parse(resp.result as string) as ApiResponse<T>
       if (apiResp.code === 0 && apiResp.data !== null) {
-        return { ok: true, value: apiResp.data }
+        return { ok: true, value: apiResp.data } as Result<T>
       }
       if (apiResp.code === 401) {
         this.clearToken()
-        return { ok: false, code: 401, message: '登录已过期,请重新登录' }
+        return { ok: false, code: 401, message: '登录已过期,请重新登录' } as Result<T>
       }
-      return { ok: false, code: apiResp.code, message: apiResp.message }
+      return { ok: false, code: apiResp.code, message: apiResp.message } as Result<T>
     } catch (e) {
-      return { ok: false, code: -1, message: '网络异常,请稍后重试' }
+      return { ok: false, code: -1, message: '网络异常,请稍后重试' } as Result<T>
     } finally {
       req.destroy()
     }
