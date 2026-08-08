@@ -1,5 +1,6 @@
 import { describe, it, expect } from '@ohos/hypium'
 import { ServiceFactory } from '../main/ets/services/ServiceFactory'
+import { ResultFail } from '../main/ets/common/types/Models'
 
 export default function mockServiceTest() {
   describe('MockServices', () => {
@@ -8,7 +9,7 @@ export default function mockServiceTest() {
       expect(r.ok).assertTrue()
       if (r.ok) {
         expect(r.value.profile.nickname).assertEqual('苜蓿')
-        expect(r.value.token.length).assertGreaterThan(0)
+        expect(r.value.token.length).assertLarger(0)
       }
     })
     it('oneClickLogin_emptyTokenFails', 0, async () => {
@@ -19,7 +20,8 @@ export default function mockServiceTest() {
       const r = await ServiceFactory.getAuth().login('15011115831', '000000')
       expect(r.ok).assertFalse()
       if (!r.ok) {
-        expect(r.code).assertEqual(1001)
+        const fail = r as ResultFail
+        expect(fail.code).assertEqual(1001)
       }
     })
     it('login_correctCodeSucceeds', 0, async () => {
@@ -28,7 +30,7 @@ export default function mockServiceTest() {
       if (r.ok) {
         expect(r.value.profile.phone).assertEqual('150****5831')
         expect(r.value.profile.nickname).assertEqual('苜蓿')
-        expect(r.value.token.length).assertGreaterThan(0)
+        expect(r.value.token.length).assertLarger(0)
       }
     })
     it('listWorkspaces_matchesDesign', 0, async () => {

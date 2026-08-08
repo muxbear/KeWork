@@ -1,5 +1,5 @@
 import { describe, it, expect } from '@ohos/hypium'
-import { toResult } from '../main/ets/common/types/Models'
+import { toResult, ResultFail } from '../main/ets/common/types/Models'
 
 export default function modelsTest() {
   describe('Models', () => {
@@ -14,7 +14,8 @@ export default function modelsTest() {
       const r = toResult<number>({ code: 1001, message: '验证码错误', data: null })
       expect(r.ok).assertFalse()
       if (!r.ok) {
-        expect(r.code).assertEqual(1001)
+        const fail = r as ResultFail
+        expect(fail.code).assertEqual(1001)
       }
     })
     it('toResult_nullDataIsError', 0, () => {
