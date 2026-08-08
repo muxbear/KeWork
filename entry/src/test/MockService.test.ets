@@ -1,0 +1,55 @@
+import { describe, it, expect } from '@ohos/hypium'
+import { ServiceFactory } from '../main/ets/services/ServiceFactory'
+
+export default function mockServiceTest() {
+  describe('MockServices', () => {
+    it('oneClickLogin_returnsProfile', 0, async () => {
+      const r = await ServiceFactory.getAuth().oneClickLogin('mock-provider-token')
+      expect(r.ok).assertTrue()
+      if (r.ok) {
+        expect(r.value.profile.nickname).assertEqual('苜蓿')
+        expect(r.value.token.length).assertGreaterThan(0)
+      }
+    })
+    it('oneClickLogin_emptyTokenFails', 0, async () => {
+      const r = await ServiceFactory.getAuth().oneClickLogin('')
+      expect(r.ok).assertFalse()
+    })
+    it('login_wrongCodeFails', 0, async () => {
+      const r = await ServiceFactory.getAuth().login('15011115831', '000000')
+      expect(r.ok).assertFalse()
+      if (!r.ok) {
+        expect(r.code).assertEqual(1001)
+      }
+    })
+    it('getPoints_matchesDesign', 0, async () => {
+      const r = await ServiceFactory.getUser().getPoints()
+      expect(r.ok).assertTrue()
+      if (r.ok) {
+        expect(r.value.balance).assertEqual(3262.62)
+        expect(r.value.gifted.used).assertEqual(537.38)
+      }
+    })
+    it('chat_cloudReturnsTable', 0, async () => {
+      const r = await ServiceFactory.getChat().send({ mode: 'cloud', message: '测试', history: [] })
+      expect(r.ok).assertTrue()
+      if (r.ok) {
+        expect(r.value.reply.some(b => b.type === 'table')).assertTrue()
+      }
+    })
+    it('chat_desktopReturnsList', 0, async () => {
+      const r = await ServiceFactory.getChat().send({ mode: 'desktop', message: '测试', history: [] })
+      expect(r.ok).assertTrue()
+      if (r.ok) {
+        expect(r.value.reply.some(b => b.type === 'list')).assertTrue()
+      }
+    })
+    it('tasks_emptyList', 0, async () => {
+      const r = await ServiceFactory.getTask().listTasks()
+      expect(r.ok).assertTrue()
+      if (r.ok) {
+        expect(r.value.length).assertEqual(0)
+      }
+    })
+  })
+}
