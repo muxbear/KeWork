@@ -182,6 +182,7 @@ export struct Sidebar {
       .translate({ x: this.open ? 0 : '-100%' })
       .animation({ duration: 320, curve: Curve.EaseOut })
     }
+    .alignContent(Alignment.Start)
     .width('100%')
     .height('100%')
   }
