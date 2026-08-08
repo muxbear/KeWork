@@ -1,23 +1,66 @@
+import { NavPathStack } from '@kit.ArkUI'
+import { sessionStore } from '../store/SessionStore'
+import { WelcomePage } from './WelcomePage'
+import { LoginPage } from './LoginPage'
+import { OneClickLoginPage } from './OneClickLoginPage'
+import { HomePage } from './HomePage'
+import { ChatPage, ChatPageParams } from './ChatPage'
+import { SettingsPage } from './SettingsPage'
+import { AccountSettingsPage } from './AccountSettingsPage'
+
+/** 导航根:路由注册 + 欢迎页遮罩 */
 @Entry
 @Component
 struct Index {
-  @State message: string = 'Hello World';
+  pathStack: NavPathStack = new NavPathStack()
+  @State showWelcome: boolean = true
+
+  @Builder
+  pageMap(name: string, param: object) {
+    if (name === 'login') {
+      LoginPage({ pathStack: this.pathStack })
+    } else if (name === 'oneClickLogin') {
+      OneClickLoginPage({ pathStack: this.pathStack })
+    } else if (name === 'home') {
+      HomePage({ pathStack: this.pathStack })
+    } else if (name === 'chat') {
+      ChatPage({ pathStack: this.pathStack, params: param as ChatPageParams })
+    } else if (name === 'settings') {
+      SettingsPage({ pathStack: this.pathStack })
+    } else if (name === 'accountSettings') {
+      AccountSettingsPage({ pathStack: this.pathStack })
+    }
+  }
+
+  /** 欢迎页结束后的登录态分流 */
+  afterWelcome(): void {
+    if (sessionStore.isLoggedIn) {
+      this.pathStack.pushPathByName('home', null)
+    } else {
+      this.pathStack.pushPathByName('login', null)
+    }
+  }
 
   build() {
-    RelativeContainer() {
-      Text(this.message)
-        .id('HelloWorld')
-        .fontSize($r('app.float.page_text_font_size'))
-        .fontWeight(FontWeight.Bold)
-        .alignRules({
-          center: { anchor: '__container__', align: VerticalAlign.Center },
-          middle: { anchor: '__container__', align: HorizontalAlign.Center }
+    Stack() {
+      Navigation(this.pathStack) {
+        Column().width('100%').height('100%')
+      }
+      .mode(NavigationMode.Stack)
+      .hideTitleBar(true)
+      .navDestination(this.pageMap)
+
+      if (this.showWelcome) {
+        WelcomePage({
+          onDone: () => {
+            this.showWelcome = false
+            this.afterWelcome()
+          },
         })
-        .onClick(() => {
-          this.message = 'Welcome';
-        })
+      }
     }
-    .height('100%')
     .width('100%')
+    .height('100%')
+    .backgroundColor($r('app.color.bg'))
   }
 }
