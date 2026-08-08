@@ -2,6 +2,7 @@ import { RobotMascot } from '../components/RobotMascot'
 import { LoadingOverlay } from '../components/LoadingOverlay'
 import { sessionStore } from '../store/SessionStore'
 import { ServiceFactory } from '../services/ServiceFactory'
+import { ResultFail } from '../common/types/Models'
 
 /** 一键登录页:本机号码一键登录(移动认证 SDK 契约预留) */
 @Component
@@ -17,7 +18,11 @@ export struct OneClickLoginPage {
 
   async handleLogin(): Promise<void> {
     if (!this.agreed) {
-      this.getUIContext().getPromptAction().showToast({ message: '请先阅读并同意服务条款' })
+      try {
+        this.getUIContext().getPromptAction().showToast({ message: '请先阅读并同意服务条款' })
+      } catch (e) {
+        console.error(`showToast failed. Cause: ${JSON.stringify(e)}`)
+      }
       return
     }
     if (this.logging) {
@@ -35,7 +40,12 @@ export struct OneClickLoginPage {
       this.pathStack.clear()
       this.pathStack.pushPathByName('home', null)
     } else {
-      this.getUIContext().getPromptAction().showToast({ message: r.message })
+      const fail = r as ResultFail
+      try {
+        this.getUIContext().getPromptAction().showToast({ message: fail.message })
+      } catch (e) {
+        console.error(`showToast failed. Cause: ${JSON.stringify(e)}`)
+      }
     }
   }
 

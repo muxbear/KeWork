@@ -1,4 +1,4 @@
-import { ChatMessage, ChatMode, ContentBlock, Workspace } from '../common/types/Models'
+import { ChatMessage, ChatMode, ContentBlock, ResultFail, Workspace } from '../common/types/Models'
 import { ServiceFactory } from '../services/ServiceFactory'
 
 /** 当前会话(全局单例) */
@@ -62,7 +62,8 @@ export class ChatStore {
         return updated
       })
     } else {
-      const errMsg = r.message
+      const fail = r as ResultFail
+      const errMsg = fail.message
       this.messages = this.messages.map((m: ChatMessage): ChatMessage => {
         if (m.id !== assistantMsg.id) {
           return m

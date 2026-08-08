@@ -6,6 +6,7 @@ import { chatStore } from '../store/ChatStore'
 import { sessionStore } from '../store/SessionStore'
 import { ServiceFactory } from '../services/ServiceFactory'
 import { Workspace } from '../common/types/Models'
+import { ChatPageParams } from './ChatPage'
 
 interface QuickAction {
   label: string
@@ -49,7 +50,8 @@ export struct HomePage {
     chatStore.mode = this.sideTab === 0 ? 'cloud' : 'desktop'
     const workspaceId = chatStore.selectedWorkspace.id
     this.input = ''
-    this.pathStack.pushPathByName('chat', { query: q, workspaceId })
+    const chatParams: ChatPageParams = { query: q, workspaceId: workspaceId }
+    this.pathStack.pushPathByName('chat', chatParams)
   }
 
   @Builder

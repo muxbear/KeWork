@@ -23,9 +23,7 @@ export class ThemeManager {
     const appCtx = ctx.getApplicationContext()
     const target = ThemeManager.toColorMode(mode)
     try {
-      if (appCtx.getColorMode() !== target) {
-        appCtx.setColorMode(target)
-      }
+      appCtx.setColorMode(target)
     } catch (e) {
       console.error(`Failed to apply theme. Cause: ${JSON.stringify(e)}`)
     }
