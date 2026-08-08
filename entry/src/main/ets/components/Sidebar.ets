@@ -3,13 +3,23 @@ import { formatNumber } from '../common/utils/Formatter'
 
 interface MenuItem {
   label: string
-  icon: string
+  path: string
 }
 
+/** 菜单图标:设计稿 SVG 转 Path 命令,统一线稿风格(20x20、1.4 描边) */
 const MENU_ITEMS: MenuItem[] = [
-  { label: '自动化', icon: '⏱' },
-  { label: '项目', icon: '◉' },
-  { label: '专家', icon: '◆' },
+  {
+    label: '自动化',
+    path: 'M10 2.5a7.5 7.5 0 1 0 0 15a7.5 7.5 0 1 0 0 -15 M10 5.5v4.5l3 2',
+  },
+  {
+    label: '项目',
+    path: 'M4.5 7a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0 M11.5 7a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0 M4.5 14a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0 M9.5 7h2 M7 9.5v2 M12 9a2.5 2.5 0 0 1 2.5 2.5v3',
+  },
+  {
+    label: '专家',
+    path: 'M10 2.5c-2.5 0-4.5 2-4.5 4.5 0 2 1.2 3.7 3 4.4V13h3v-1.6c1.8-.7 3-2.4 3-4.4 0-2.5-2-4.5-4.5-4.5z M7.5 13.5v1a2.5 2.5 0 0 0 5 0v-1 M8.5 7l1 1 2-2',
+  },
 ]
 
 /** 侧边栏抽屉:用户信息/双 Tab/菜单/任务/积分 */
@@ -25,7 +35,13 @@ export struct Sidebar {
   @Builder
   MenuItemRow(item: MenuItem) {
     Row({ space: 12 }) {
-      Text(item.icon).fontSize(18).fontColor($r('app.color.text_primary'))
+      Path()
+        .commands(item.path)
+        .fillOpacity(0)
+        .stroke($r('app.color.text_primary'))
+        .strokeWidth(1.4)
+        .width(20)
+        .height(20)
       Text(item.label)
         .fontSize(16)
         .fontColor($r('app.color.text_primary'))
