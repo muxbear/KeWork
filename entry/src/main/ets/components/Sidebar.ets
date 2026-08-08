@@ -6,7 +6,7 @@ interface MenuItem {
   path: string
 }
 
-/** 菜单图标:设计稿 SVG 转 Path 命令,统一线稿风格(20x20、1.4 描边) */
+/** 菜单图标:设计稿 SVG 转 Path 命令,统一线稿风格(24x24、1.8 描边,手机标准列表图标尺寸) */
 const MENU_ITEMS: MenuItem[] = [
   {
     label: '自动化',
@@ -39,9 +39,9 @@ export struct Sidebar {
         .commands(item.path)
         .fillOpacity(0)
         .stroke($r('app.color.text_primary'))
-        .strokeWidth(1.4)
-        .width(20)
-        .height(20)
+        .strokeWidth(1.8)
+        .width(24)
+        .height(24)
       Text(item.label)
         .fontSize(16)
         .fontColor($r('app.color.text_primary'))
