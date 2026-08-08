@@ -16,11 +16,14 @@ export struct ChatPage {
   params: ChatPageParams = { query: '', workspaceId: '' }
   @State input: string = ''
   @State thinkExpanded: boolean = false
+  @State pulse: boolean = false
   private scroller: Scroller = new Scroller()
 
   aboutToAppear(): void {
     if (this.params.query && chatStore.messages.length === 0) {
-      chatStore.send(this.params.query)
+      chatStore.send(this.params.query).then(() => {
+        this.scroller.scrollEdge(Edge.Bottom)
+      })
     }
   }
 
@@ -37,11 +40,20 @@ export struct ChatPage {
           .width(8)
           .height(8)
           .fill($r('app.color.text_tertiary'))
-          .opacity(0.6)
-          .animation({ duration: 500, delay: i * 120, iterations: -1, curve: Curve.Sharp })
+          .opacity(this.pulse ? 0.2 : 0.6)
+          .animation({
+            duration: 500,
+            delay: i * 120,
+            iterations: -1,
+            playMode: PlayMode.Alternate,
+            curve: Curve.EaseInOut,
+          })
       }, (i: number) => `${i}`)
     }
     .padding({ top: 8, bottom: 8 })
+    .onAppear(() => {
+      this.pulse = !this.pulse
+    })
   }
 
   @Builder
