@@ -1,4 +1,3 @@
-import { ObservedV2, Trace } from '@kit.ArkUI'
 import { ChatMessage, ChatMode, ContentBlock, Workspace } from '../common/types/Models'
 import { ServiceFactory } from '../services/ServiceFactory'
 

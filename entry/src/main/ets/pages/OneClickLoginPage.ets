@@ -1,4 +1,3 @@
-import { NavPathStack, promptAction } from '@kit.ArkUI'
 import { RobotMascot } from '../components/RobotMascot'
 import { LoadingOverlay } from '../components/LoadingOverlay'
 import { sessionStore } from '../store/SessionStore'
@@ -18,7 +17,7 @@ export struct OneClickLoginPage {
 
   async handleLogin(): Promise<void> {
     if (!this.agreed) {
-      promptAction.showToast({ message: '请先阅读并同意服务条款' })
+      this.getUIContext().getPromptAction().showToast({ message: '请先阅读并同意服务条款' })
       return
     }
     if (this.logging) {
@@ -36,7 +35,7 @@ export struct OneClickLoginPage {
       this.pathStack.clear()
       this.pathStack.pushPathByName('home', null)
     } else {
-      promptAction.showToast({ message: r.message })
+      this.getUIContext().getPromptAction().showToast({ message: r.message })
     }
   }
 
@@ -76,7 +75,7 @@ export struct OneClickLoginPage {
               .width('100%')
               .height(56)
               .fontSize(18)
-              .fontWeight(FontWeight.Semibold)
+              .fontWeight(FontWeight.Bold)
               .backgroundColor($r('app.color.primary'))
               .fontColor($r('app.color.card'))
               .borderRadius(16)

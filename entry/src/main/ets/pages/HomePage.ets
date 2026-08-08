@@ -1,4 +1,3 @@
-import { NavPathStack } from '@kit.ArkUI'
 import { RobotMascot } from '../components/RobotMascot'
 import { SegmentedControl } from '../components/SegmentedControl'
 import { Sidebar } from '../components/Sidebar'

@@ -1,4 +1,3 @@
-import { NavPathStack, promptAction } from '@kit.ArkUI'
 import { sessionStore } from '../store/SessionStore'
 import { chatStore } from '../store/ChatStore'
 import { ServiceFactory } from '../services/ServiceFactory'
@@ -31,7 +30,7 @@ export struct AccountSettingsPage {
             .onClick(() => this.pathStack.pop())
           Text('账号设置')
             .fontSize(16)
-            .fontWeight(FontWeight.Semibold)
+            .fontWeight(FontWeight.Bold)
             .fontColor($r('app.color.text_primary'))
             .layoutWeight(1)
             .textAlign(TextAlign.Center)
@@ -105,7 +104,7 @@ export struct AccountSettingsPage {
           .padding(12)
           .margin({ bottom: 40 })
           .onClick(() => {
-            promptAction.showToast({ message: '注销功能暂未开放' })
+            this.getUIContext().getPromptAction().showToast({ message: '注销功能暂未开放' })
           })
       }
       .width('100%')

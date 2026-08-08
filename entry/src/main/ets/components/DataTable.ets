@@ -10,7 +10,7 @@ export struct DataTable {
       Row() {
         Text('表格')
           .fontSize(14)
-          .fontWeight(FontWeight.Semibold)
+          .fontWeight(FontWeight.Bold)
           .fontColor($r('app.color.text_primary'))
           .layoutWeight(1)
         Text('⧉').fontSize(16).fontColor($r('app.color.text_tertiary')).margin({ right: 16 })
@@ -26,7 +26,7 @@ export struct DataTable {
         ForEach(this.headers, (h: string) => {
           Text(h)
             .fontSize(14)
-            .fontWeight(FontWeight.Semibold)
+            .fontWeight(FontWeight.Bold)
             .fontColor($r('app.color.text_primary'))
             .layoutWeight(1)
             .textAlign(TextAlign.Start)
@@ -42,7 +42,7 @@ export struct DataTable {
           ForEach(row, (cell: string, ci: number) => {
             Text(cell)
               .fontSize(14)
-              .fontWeight(ci === 0 ? FontWeight.Semibold : FontWeight.Normal)
+              .fontWeight(ci === 0 ? FontWeight.Bold : FontWeight.Normal)
               .fontColor($r('app.color.text_primary'))
               .layoutWeight(1)
               .textAlign(TextAlign.Start)

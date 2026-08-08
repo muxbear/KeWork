@@ -1,4 +1,3 @@
-import { NavPathStack } from '@kit.ArkUI'
 import { sessionStore } from '../store/SessionStore'
 import { formatNumber } from '../common/utils/Formatter'
 
@@ -72,7 +71,7 @@ export struct Sidebar {
           Column({ space: 2 }) {
             Text(sessionStore.profile?.nickname ?? '未登录')
               .fontSize(16)
-              .fontWeight(FontWeight.Semibold)
+              .fontWeight(FontWeight.Bold)
               .fontColor($r('app.color.text_primary'))
             Text(sessionStore.profile?.level ?? '')
               .fontSize(12)
@@ -141,10 +140,9 @@ export struct Sidebar {
           .margin({ bottom: 12 })
 
           Row({ space: 8 }) {
-            Text('＋').fontSize(18).fontWeight(FontWeight.Bold)
-            Text('新建任务').fontSize(16).fontWeight(FontWeight.Bold)
+            Text('＋').fontSize(18).fontWeight(FontWeight.Bold).fontColor($r('app.color.text_primary'))
+            Text('新建任务').fontSize(16).fontWeight(FontWeight.Bold).fontColor($r('app.color.text_primary'))
           }
-          .fontColor($r('app.color.text_primary'))
           .margin({ bottom: 16 })
           .onClick(() => {})
 

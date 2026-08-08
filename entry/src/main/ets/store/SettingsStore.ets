@@ -1,5 +1,3 @@
-import { ObservedV2, Trace } from '@kit.ArkUI'
-
 export type ThemeMode = 'system' | 'light' | 'dark'
 
 /** 显示偏好(全局单例);持久化与 colorMode 应用在页面层完成 */

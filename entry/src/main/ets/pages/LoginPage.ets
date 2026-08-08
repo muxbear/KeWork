@@ -1,4 +1,3 @@
-import { NavPathStack } from '@kit.ArkUI'
 import { RobotMascot } from '../components/RobotMascot'
 import { SocialLoginIcons } from '../components/SocialLoginIcons'
 import { AgreementModal } from '../components/AgreementModal'
@@ -81,7 +80,7 @@ export struct LoginPage {
             .width('100%')
             .height(56)
             .fontSize(18)
-            .fontWeight(FontWeight.Semibold)
+            .fontWeight(FontWeight.Bold)
             .backgroundColor($r('app.color.primary'))
             .fontColor($r('app.color.card'))
             .borderRadius(16)
@@ -111,11 +110,11 @@ export struct LoginPage {
             Text() {
               Span('已阅读并同意 ')
               Span('服务协议')
-                .fontWeight(FontWeight.Semibold)
+                .fontWeight(FontWeight.Bold)
                 .decoration({ type: TextDecorationType.Underline })
               Span(' 和 ')
               Span('隐私政策')
-                .fontWeight(FontWeight.Semibold)
+                .fontWeight(FontWeight.Bold)
                 .decoration({ type: TextDecorationType.Underline })
             }
             .fontSize(14)

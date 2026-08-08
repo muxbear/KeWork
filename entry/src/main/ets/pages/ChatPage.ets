@@ -1,4 +1,3 @@
-import { NavPathStack, promptAction } from '@kit.ArkUI'
 import { ChatBubble } from '../components/ChatBubble'
 import { MarkdownBlock } from '../components/MarkdownBlock'
 import { chatStore } from '../store/ChatStore'

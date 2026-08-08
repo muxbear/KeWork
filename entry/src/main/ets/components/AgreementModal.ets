@@ -52,7 +52,7 @@ export struct AgreementModal {
       }
       .width('100%')
       .height('100%')
-      .justifyContent(FlexAlign.Center)
+      .alignContent(Alignment.Center)
       .padding({ left: 16, right: 16 })
     }
   }

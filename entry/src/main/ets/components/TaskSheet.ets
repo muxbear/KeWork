@@ -19,7 +19,7 @@ export struct TaskSheet {
       Column({ space: 2 }) {
         Text(ws.name)
           .fontSize(16)
-          .fontWeight(ws.id === this.selectedId ? FontWeight.Semibold : FontWeight.Normal)
+          .fontWeight(ws.id === this.selectedId ? FontWeight.Bold : FontWeight.Normal)
           .fontColor(ws.id === this.selectedId ? $r('app.color.accent') : $r('app.color.text_primary'))
         if (ws.device) {
           Text(ws.device).fontSize(12).fontColor($r('app.color.text_tertiary'))

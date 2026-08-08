@@ -23,9 +23,11 @@ export struct MarkdownBlock {
   @Builder
   BlockItem(block: ContentBlock) {
     if (block.type === 'text') {
-      this.InlineBold(block.content)
-        .constraintSize({ maxWidth: '100%' })
-        .margin({ bottom: Spacing.M })
+      Row() {
+        this.InlineBold(block.content)
+      }
+      .constraintSize({ maxWidth: '100%' })
+      .margin({ bottom: Spacing.M })
     } else if (block.type === 'heading') {
       Text(block.content)
         .fontSize(16)
@@ -41,8 +43,10 @@ export struct MarkdownBlock {
               .height(6)
               .fill($r('app.color.text_secondary'))
               .margin({ top: 8 })
-            this.InlineBold(item)
-              .layoutWeight(1)
+            Row() {
+              this.InlineBold(item)
+            }
+            .layoutWeight(1)
           }
           .alignItems(VerticalAlign.Top)
           .margin({ bottom: Spacing.M })

@@ -1,4 +1,3 @@
-import { ObservedV2, Trace } from '@kit.ArkUI'
 import { PointsSummary, UserProfile } from '../common/types/Models'
 import { LoginResult } from '../services/contracts/AuthService'
 import { ServiceFactory } from '../services/ServiceFactory'

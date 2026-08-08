@@ -1,4 +1,3 @@
-import { NavPathStack } from '@kit.ArkUI'
 import { sessionStore } from '../store/SessionStore'
 import { WelcomePage } from './WelcomePage'
 import { LoginPage } from './LoginPage'

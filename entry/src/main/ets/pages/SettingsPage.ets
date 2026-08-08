@@ -1,8 +1,18 @@
-import { NavPathStack } from '@kit.ArkUI'
 import { sessionStore } from '../store/SessionStore'
 import { settingsStore, ThemeMode } from '../store/SettingsStore'
 import { ThemeManager } from '../common/theme/ThemeManager'
 import { formatNumber, progressPercent } from '../common/utils/Formatter'
+
+interface ThemeOption {
+  label: string
+  mode: ThemeMode
+}
+
+const THEME_OPTIONS: ThemeOption[] = [
+  { label: '系统', mode: 'system' },
+  { label: '浅色', mode: 'light' },
+  { label: '深色', mode: 'dark' },
+]
 
 /** 设置页:用户卡/积分卡/记忆库分享/显示设置/帮助 */
 @Component
@@ -31,19 +41,18 @@ export struct SettingsPage {
   @Builder
   ThemeSegment() {
     Row({ space: 4 }) {
-      ForEach(['系统', '浅色', '深色'], (label: string, i: number) => {
-        const mode: ThemeMode = ['system', 'light', 'dark'][i] as ThemeMode
-        Text(label)
+      ForEach(THEME_OPTIONS, (opt: ThemeOption) => {
+        Text(opt.label)
           .fontSize(14)
-          .fontWeight(settingsStore.theme === mode ? FontWeight.Medium : FontWeight.Normal)
-          .fontColor(settingsStore.theme === mode ? $r('app.color.card') : $r('app.color.text_secondary'))
+          .fontWeight(settingsStore.theme === opt.mode ? FontWeight.Medium : FontWeight.Normal)
+          .fontColor(settingsStore.theme === opt.mode ? $r('app.color.card') : $r('app.color.text_secondary'))
           .textAlign(TextAlign.Center)
           .height(36)
           .layoutWeight(1)
-          .backgroundColor(settingsStore.theme === mode ? $r('app.color.primary') : Color.Transparent)
+          .backgroundColor(settingsStore.theme === opt.mode ? $r('app.color.primary') : Color.Transparent)
           .borderRadius(10)
-          .onClick(() => this.selectTheme(mode))
-      }, (label: string) => label)
+          .onClick(() => this.selectTheme(opt.mode))
+      }, (opt: ThemeOption) => opt.label)
     }
     .padding(4)
     .borderRadius(14)
@@ -87,7 +96,7 @@ export struct SettingsPage {
             .onClick(() => this.pathStack.pop())
           Text('设置')
             .fontSize(16)
-            .fontWeight(FontWeight.Semibold)
+            .fontWeight(FontWeight.Bold)
             .fontColor($r('app.color.text_primary'))
             .layoutWeight(1)
             .textAlign(TextAlign.Center)
@@ -113,7 +122,7 @@ export struct SettingsPage {
                 Column({ space: 4 }) {
                   Text(sessionStore.profile?.nickname ?? '')
                     .fontSize(16)
-                    .fontWeight(FontWeight.Semibold)
+                    .fontWeight(FontWeight.Bold)
                     .fontColor($r('app.color.text_primary'))
                   Text(sessionStore.profile?.level ?? '')
                     .fontSize(12)
@@ -150,14 +159,14 @@ export struct SettingsPage {
             Column() {
               Row() {
                 Row({ space: 8 }) {
-                  Text('我的积分').fontSize(16).fontWeight(FontWeight.Semibold).fontColor($r('app.color.text_primary'))
+                  Text('我的积分').fontSize(16).fontWeight(FontWeight.Bold).fontColor($r('app.color.text_primary'))
                   Text('↻').fontSize(14).fontColor($r('app.color.text_tertiary'))
                 }
                 .layoutWeight(1)
                 Button('升级')
                   .height(32)
                   .fontSize(14)
-                  .fontWeight(FontWeight.Semibold)
+                  .fontWeight(FontWeight.Bold)
                   .backgroundColor($r('app.color.primary'))
                   .fontColor($r('app.color.card'))
                   .borderRadius(16)
