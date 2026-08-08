@@ -8,9 +8,13 @@ export default class EntryAbility extends UIAbility {
   }
 
   onWindowStageCreate(windowStage: window.WindowStage): void {
-    // 恢复上次主题选择并应用(默认跟随系统)
-    settingsStore.setTheme(ThemeManager.load(this.context))
-    ThemeManager.apply(this.context, settingsStore.theme)
+    try {
+      // 恢复上次主题选择并应用(默认跟随系统)
+      settingsStore.setTheme(ThemeManager.load(this.context))
+      ThemeManager.apply(this.context, settingsStore.theme)
+    } catch (e) {
+      console.error(`Failed to apply theme. Cause: ${JSON.stringify(e)}`)
+    }
 
     windowStage.loadContent('pages/Index', (err) => {
       if (err.code) {
