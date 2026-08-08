@@ -20,7 +20,7 @@ export struct ChatPage {
   private scroller: Scroller = new Scroller()
 
   aboutToAppear(): void {
-    if (this.params.query && chatStore.messages.length === 0) {
+    if (this.params.query) {
       chatStore.send(this.params.query).then(() => {
         this.scroller.scrollEdge(Edge.Bottom)
       })

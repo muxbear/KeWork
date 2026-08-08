@@ -57,7 +57,7 @@ export struct Sidebar {
         // 头部:头像 + 设置入口
         Row({ space: 12 }) {
           Stack() {
-            Text('首')
+            Text(sessionStore.profile?.nickname.slice(0, 1) ?? '未登录')
               .fontSize(18)
               .fontWeight(FontWeight.Bold)
               .fontColor(Color.White)
