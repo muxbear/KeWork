@@ -14,7 +14,6 @@ export class ChatStore {
   reset(): void {
     this.messages = []
     this.sending = false
-    this.seq = 0
   }
 
   /** 发送消息:先入 user 气泡,再入 thinking 助手,完成后转 done */
