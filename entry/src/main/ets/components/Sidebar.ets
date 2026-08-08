@@ -183,6 +183,7 @@ export struct Sidebar {
       .animation({ duration: 320, curve: Curve.EaseOut })
     }
     .alignContent(Alignment.Start)
+    .hitTestBehavior(this.open ? HitTestMode.Default : HitTestMode.None)
     .width('100%')
     .height('100%')
   }
