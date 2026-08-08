@@ -1,5 +1,6 @@
 /node_modules
 /oh_modules
+/docs
 /local.properties
 /.idea
 **/build

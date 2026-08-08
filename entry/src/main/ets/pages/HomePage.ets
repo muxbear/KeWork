@@ -60,19 +60,24 @@ export struct HomePage {
 
   @Builder
   QuickChips() {
-    Row({ space: 8 }) {
-      ForEach(QUICK_ACTIONS, (a: QuickAction) => {
-        Row({ space: 6 }) {
-          Text(a.icon).fontSize(15)
-          Text(a.label).fontSize(14)
-        }
-        .padding({ left: 12, right: 12, top: 8, bottom: 8 })
-        .borderRadius(12)
-        .backgroundColor($r('app.color.card'))
-        .shadow({ radius: 4, color: 'rgba(0,0,0,0.07)', offsetY: 1 })
-        .onClick(() => {})
-      }, (a: QuickAction) => a.label)
+    Scroll() {
+      Row({ space: 8 }) {
+        ForEach(QUICK_ACTIONS, (a: QuickAction) => {
+          Row({ space: 6 }) {
+            Text(a.icon).fontSize(15)
+            Text(a.label).fontSize(14)
+          }
+          .padding({ left: 12, right: 12, top: 8, bottom: 8 })
+          .borderRadius(12)
+          .backgroundColor($r('app.color.card'))
+          .shadow({ radius: 4, color: 'rgba(0,0,0,0.07)', offsetY: 1 })
+          .onClick(() => {})
+        }, (a: QuickAction) => a.label)
+      }
     }
+    .scrollable(ScrollDirection.Horizontal)
+    .scrollBar(BarState.Off)
+    .edgeEffect(EdgeEffect.Spring)
   }
 
   @Builder
@@ -200,17 +205,10 @@ export struct HomePage {
 
             // 输入栏
             Row({ space: 12 }) {
-              // 语音输入图标(设计稿:四个波纹圆点)
-              Row() {
-                Circle().width(3.6).height(3.6).fill($r('app.color.text_tertiary'))
-                Circle().width(5).height(5).fill($r('app.color.text_tertiary')).opacity(0.6)
-                Circle().width(5).height(5).fill($r('app.color.text_tertiary')).opacity(0.6)
-                Circle().width(3.6).height(3.6).fill($r('app.color.text_tertiary'))
-              }
-              .width(22)
-              .height(22)
-              .justifyContent(FlexAlign.SpaceBetween)
-              .alignItems(VerticalAlign.Center)
+              // 语音输入图标(麦克风)
+              SymbolGlyph($r('sys.symbol.mic_fill'))
+                .fontSize(22)
+                .fontColor([$r('app.color.text_secondary')])
 
               TextInput({ placeholder: '发消息或按住说话', text: this.input })
                 .fontSize(15)
@@ -235,7 +233,7 @@ export struct HomePage {
                   .type(ButtonType.Circle)
                   .width(32)
                   .height(32)
-                  .fontSize(14)
+                  .fontSize(22)
                   .backgroundColor(Color.Transparent)
                   .fontColor($r('app.color.text_secondary'))
                   .onClick(() => {
