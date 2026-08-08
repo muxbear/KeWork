@@ -10,23 +10,22 @@ export struct MarkdownBlock {
 
   @Builder
   InlineBold(text: string) {
-    ForEach(parseBold(text), (piece: InlinePiece) => {
-      Text(piece.text)
-        .fontSize(15)
-        .fontWeight(piece.bold ? FontWeight.Bold : FontWeight.Normal)
-        .fontColor($r('app.color.text_primary'))
-    }, (piece: InlinePiece, i: number) => `${i}-${piece.text}`)
+    Text() {
+      ForEach(parseBold(text), (piece: InlinePiece) => {
+        Span(piece.text)
+          .fontWeight(piece.bold ? FontWeight.Bold : FontWeight.Normal)
+      }, (piece: InlinePiece, i: number) => `${i}-${piece.text}`)
+    }
+    .fontSize(15)
+    .fontColor($r('app.color.text_primary'))
   }
 
   @Builder
   BlockItem(block: ContentBlock) {
     if (block.type === 'text') {
-      Row() {
-        this.InlineBold(block.content)
-      }
-      .alignItems(VerticalAlign.Top)
-      .constraintSize({ maxWidth: '100%' })
-      .margin({ bottom: Spacing.M })
+      this.InlineBold(block.content)
+        .constraintSize({ maxWidth: '100%' })
+        .margin({ bottom: Spacing.M })
     } else if (block.type === 'heading') {
       Text(block.content)
         .fontSize(16)
@@ -42,11 +41,8 @@ export struct MarkdownBlock {
               .height(6)
               .fill($r('app.color.text_secondary'))
               .margin({ top: 8 })
-            Row() {
-              this.InlineBold(item)
-            }
-            .alignItems(VerticalAlign.Top)
-            .layoutWeight(1)
+            this.InlineBold(item)
+              .layoutWeight(1)
           }
           .alignItems(VerticalAlign.Top)
           .margin({ bottom: Spacing.M })
