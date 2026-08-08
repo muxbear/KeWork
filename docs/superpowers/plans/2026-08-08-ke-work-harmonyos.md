@@ -272,6 +272,7 @@ export interface UserProfile {
   nickname: string
   phone: string
   level: string
+  avatarColor: string
 }
 
 export interface PointsSummary {
@@ -499,6 +500,7 @@ export const MOCK_PROFILE: UserProfile = {
   nickname: '苜蓿',
   phone: '150****5831',
   level: '体验版',
+  avatarColor: '#34d399',
 }
 
 export class MockAuthService implements AuthService {
